@@ -1,0 +1,346 @@
+/* ─────────────────────────────────────────────────────────────
+   Tokens — extraídos das variáveis do Figma.
+   As seções "inverse" (Stack e Sobre) usam a paleta oposta.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  --code-bg: #17120e;
+  --term-dim: #b8a890;
+  --term-text: #e9dfcb;
+  --accent-pastel: #a8c686;
+  --accent-primary: #3f5a3a;
+
+  --font-display: 'Syne', system-ui, sans-serif;
+  --font-body: 'Figtree', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --container: 1080px;
+  --margem: 28px; /* seções flutuam com margem lateral (Figma) */
+  --gutter: 152px;
+  --nav-h: 68px;
+}
+
+[data-theme='dark'],
+[data-theme='light'] .inverse {
+  --bg: #1c1712;
+  --surface: #26201a;
+  --raised: #30281f;
+  --line: #4a3d30;
+  --text: #f3ebdd;
+  --muted: #bbaa93;
+  --contrast: #fbf6ec;
+  --contrast-soft: rgba(251, 246, 236, 0.28);
+  --accent: #a8c686;
+  --cta: #d8995b;
+  --on-cta: #1c1712;
+  color-scheme: dark;
+}
+
+[data-theme='light'],
+[data-theme='dark'] .inverse {
+  --bg: #f6f0e4;
+  --surface: #e9dfc9;
+  --raised: #f1e8d5;
+  --line: #d3c3a3;
+  --text: #2b2118;
+  --muted: #6b5a47;
+  --contrast: #2b2118;
+  --contrast-soft: rgba(43, 33, 24, 0.28);
+  --accent: #3f5a3a;
+  --cta: #ce8a45;
+  --on-cta: #2b2118;
+  color-scheme: light;
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cta);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ── Layout ───────────────────────────────────────────────── */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-inline: var(--margem);
+  overflow-x: clip;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+}
+
+.secao {
+  position: relative;
+  padding: 96px max(24px, calc((100% - var(--container)) / 2));
+  scroll-margin-top: calc(var(--nav-h) + 12px);
+  overflow: clip;
+}
+
+.inverse.secao {
+  background: var(--raised);
+  color: var(--text);
+}
+
+/* "Pedra" — a seção sobe e aparece uma única vez */
+.pedra {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out,
+    background-color 0.3s ease;
+}
+
+.pedra.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Títulos de seção ─────────────────────────────────────── */
+
+.titulo-secao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.titulo-secao h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 43px;
+  letter-spacing: -0.4px;
+  max-width: 760px;
+}
+
+.titulo-secao p {
+  font-size: 17px;
+  line-height: 27px;
+  color: var(--muted);
+  max-width: 560px;
+}
+
+.titulo-secao--centro {
+  align-items: center;
+  text-align: center;
+}
+
+/* Rabisco que se desenha (ancorado na palavra marcada) */
+.marca {
+  position: relative;
+  display: inline-block;
+}
+
+.rabisco {
+  position: absolute;
+  left: -1.75px;
+  top: calc(100% + 0.25px);
+  pointer-events: none;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.6s ease-out 0.2s;
+}
+
+.marca--centro .rabisco {
+  left: 50%;
+  margin-left: -61.75px;
+}
+
+.is-in .rabisco {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ── Botões ───────────────────────────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: normal;
+  white-space: nowrap;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--cta {
+  background: var(--cta);
+  color: var(--on-cta);
+}
+
+.btn--cta:hover {
+  box-shadow: 0 10px 20px -10px var(--cta);
+}
+
+.btn--outline {
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  padding: 10px 24px;
+}
+
+.btn--ghost {
+  border: 1px solid var(--contrast-soft);
+  color: var(--accent);
+  padding: 11px 25px;
+}
+
+.btn--outline:hover,
+.btn--ghost:hover {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+/* ── Decorações ───────────────────────────────────────────── */
+
+.deco {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ── Movimento reduzido ───────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .pedra {
+    transform: none;
+  }
+}
+
+/* ── Responsivo ───────────────────────────────────────────── */
+
+@media (max-width: 720px) {
+  :root {
+    --nav-h: 60px;
+    --margem: 0px;
+  }
+
+  .secao {
+    padding: 64px 20px;
+  }
+
+  .titulo-secao h2 {
+    font-size: 30px;
+    line-height: 34px;
+  }
+
+  .titulo-secao p {
+    font-size: 16px;
+    line-height: 25px;
+  }
+}
+
+/* ── Rodapé ───────────────────────────────────────────────── */
+
+.rodape {
+  margin: 20px var(--margem) 0;
+  border-top: 1px solid var(--contrast-soft);
+  padding: 12px max(24px, calc((100% - var(--container)) / 2)) 56px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.rodape__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+@media (max-width: 720px) {
+  .rodape {
+    padding: 16px 20px 40px;
+    font-size: 14px;
+  }
+
+  .rodape__inner {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,122 @@
+.secao--contato {
+  padding-top: 24px;
+  background: var(--bg);
+}
+
+.contato {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 72px 28px;
+  background: var(--surface);
+  border: 1px solid var(--contrast-soft);
+  border-radius: 140px 56px 140px 56px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.contato > :not(.deco) {
+  position: relative;
+}
+
+.contato h2 {
+  max-width: 760px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 48px;
+  letter-spacing: -0.44px;
+}
+
+.contato > p {
+  max-width: 480px;
+  font-size: 17px;
+  line-height: 27px;
+  color: var(--muted);
+}
+
+.contato__email {
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--contrast-soft);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--text);
+  transition: border-color 0.2s ease;
+}
+
+.contato__email:hover {
+  border-color: var(--cta);
+}
+
+.contato__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.contato__mancha-folha {
+  left: -71px;
+  top: -91px;
+}
+
+.contato__mancha-caramelo {
+  right: -126.26px;
+  bottom: -90.23px;
+  width: 315.258px;
+  height: 289.577px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contato__mancha-caramelo img {
+  transform: rotate(-18deg);
+}
+
+.contato__brilho--1 { left: 7.83%; top: 129px; }
+.contato__brilho--2 { left: 85.3%; top: 89px; }
+.contato__brilho--3 { left: 78.25%; top: 351px; }
+
+.contato__brilho {
+  animation: brilho-pisca 4s ease-in-out infinite;
+}
+
+.contato__brilho--2 { animation-delay: -1.3s; }
+.contato__brilho--3 { animation-delay: -2.6s; }
+
+@media (max-width: 720px) {
+  .secao--contato {
+    padding-top: 8px;
+  }
+
+  .contato {
+    padding: 56px 20px;
+    border-radius: 72px 32px 72px 32px;
+  }
+
+  .contato h2 {
+    font-size: 30px;
+    line-height: 35px;
+  }
+
+  .contato > p {
+    font-size: 16px;
+  }
+
+  .contato__mancha-folha {
+    width: 200px;
+    height: 200px;
+    left: -60px;
+    top: -70px;
+  }
+
+  .contato__brilho--1 { top: 40px; }
+  .contato__brilho--3 { top: auto; bottom: 40px; }
+}

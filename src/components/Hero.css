@@ -1,0 +1,259 @@
+.hero {
+  position: relative;
+  padding: 72px max(24px, calc((100% - var(--container)) / 2)) 88px;
+  background: var(--bg);
+  overflow: clip;
+  scroll-margin-top: var(--nav-h);
+  transition: background-color 0.3s ease;
+}
+
+.hero__inner {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+/* Brilho caramelo que acompanha o cursor */
+.hero__glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 840px;
+  height: 840px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    color-mix(in srgb, var(--cta) 18%, transparent),
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  will-change: transform;
+}
+
+.hero__glow.is-on {
+  opacity: 1;
+}
+
+/* Decorações — coordenadas do Figma relativas ao container de 1136px */
+.hero__forma1 {
+  left: 678px;
+  top: -52px;
+  width: 460px;
+  height: 460px;
+  transition: translate 0.3s ease-out;
+}
+
+.hero__forma2 {
+  left: -82px;
+  top: 183.84px;
+  width: 320.959px;
+  height: 359.481px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: translate 0.3s ease-out;
+}
+
+.hero__forma2 img {
+  width: 240px;
+  height: 300px;
+  transform: rotate(-18deg);
+}
+
+.hero__brilho--1 { left: 348px; top: -2px; }
+.hero__brilho--2 { left: 1178px; top: 138px; }
+.hero__brilho--3 { left: -62px; top: 178px; }
+.hero__brilho--4 { left: 488px; top: 448px; }
+
+.hero__brilho {
+  animation: brilho-pisca 4s ease-in-out infinite;
+}
+
+.hero__brilho--2 { animation-delay: -1s; }
+.hero__brilho--3 { animation-delay: -2s; }
+.hero__brilho--4 { animation-delay: -3s; }
+
+@keyframes brilho-pisca {
+  50% {
+    opacity: 0.4;
+    transform: scale(0.8) rotate(20deg);
+  }
+}
+
+/* ── Texto ────────────────────────────────────────────────── */
+
+.hero__texto {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  width: 470px;
+  flex-shrink: 0;
+}
+
+.hero__texto h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 50px;
+  line-height: 54px;
+  letter-spacing: -0.5px;
+}
+
+.hero__sub {
+  font-size: 18px;
+  line-height: 29px;
+  color: var(--muted);
+  max-width: 430px;
+}
+
+.hero__dica {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.hero__dica kbd {
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--text);
+}
+
+/* ── Avatar + balão ───────────────────────────────────────── */
+
+.apresentacao {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 28px;
+  background: var(--accent);
+  border: 2px solid var(--contrast);
+}
+
+.avatar__olhar {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--bg);
+  transition: transform 0.15s ease-out;
+}
+
+.balao {
+  display: flex;
+  align-items: center;
+  padding: 14px 18px;
+  border-radius: 4px 18px 18px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  text-align: left;
+  transition: border-color 0.2s ease;
+}
+
+.balao:hover {
+  border-color: var(--cta);
+}
+
+.balao__texto {
+  width: 290px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--text);
+  animation: balao-fade 0.2s ease-out;
+}
+
+@keyframes balao-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ── Responsivo ───────────────────────────────────────────── */
+
+@media (max-width: 1180px) {
+  .hero__inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__texto {
+    width: auto;
+    max-width: 560px;
+  }
+
+  .hero__forma1 {
+    left: auto;
+    right: -120px;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding: 40px 20px 56px;
+  }
+
+  .hero__inner {
+    gap: 32px;
+  }
+
+  .hero__texto {
+    gap: 18px;
+  }
+
+  .hero__texto h1 {
+    font-size: 38px;
+    line-height: 42px;
+  }
+
+  .hero__sub {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .hero__dica {
+    flex-wrap: wrap;
+  }
+
+  .balao__texto {
+    width: auto;
+  }
+
+  .hero__forma1 {
+    width: 300px;
+    height: 300px;
+    top: 260px;
+  }
+
+  .hero__forma2 {
+    top: 40px;
+    left: -160px;
+  }
+
+  .hero__brilho--1 { left: auto; right: 24px; top: -20px; }
+  .hero__brilho--2 { left: auto; right: 0; top: 330px; }
+  .hero__brilho--4 { display: none; }
+}
+
+/* Folhas passam por cima das manchas, mas por trás do texto e do terminal */
+.hero__texto,
+.hero .terminal {
+  z-index: 4;
+}

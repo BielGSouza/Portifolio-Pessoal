@@ -1,0 +1,210 @@
+.secao--stack {
+  border-radius: 72px 32px 72px 32px;
+}
+
+.secao--stack .titulo-secao p {
+  max-width: 560px;
+}
+
+.cubos {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 36px;
+}
+
+/* Slot com o tamanho da caixa girada no Figma (151.4 × 218.1) */
+.tech-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 151.402px;
+  height: 218.086px;
+}
+
+.tech {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 26px 18px 16px;
+  border: 1px solid var(--contrast-soft);
+  border-radius: 40px 16px 40px 16px;
+  transform: rotate(var(--inclinacao));
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.tech:active {
+  cursor: grabbing;
+}
+
+.tech:hover,
+.tech:focus-visible {
+  transform: rotate(0deg);
+  border-color: color-mix(in srgb, var(--cta) 65%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--cta) 10%, transparent);
+}
+
+.tech.is-selected {
+  background: var(--surface);
+}
+
+.tech__nome {
+  padding-bottom: 4px;
+  border-bottom: 3px solid transparent;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.16px;
+  color: var(--text);
+  white-space: nowrap;
+  transition: border-color 0.3s ease;
+}
+
+.tech.is-selected .tech__nome {
+  border-color: var(--cta);
+}
+
+/* ── Cubo 3D ──────────────────────────────────────────────── */
+
+.cubo-cena {
+  display: grid;
+  place-items: center;
+  width: 107.48px;
+  height: 124.107px;
+  perspective: 900px;
+}
+
+.cubo {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  transform-style: preserve-3d;
+  transform: rotateX(-35.264deg) rotateY(45deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 21px;
+  color: var(--accent-pastel);
+  backface-visibility: hidden;
+  white-space: nowrap;
+}
+
+.face--frente,
+.face--tras {
+  background: var(--accent-primary);
+}
+
+.face--esq,
+.face--dir {
+  background: var(--code-bg);
+}
+
+.face--topo,
+.face--base {
+  background: var(--cta);
+}
+
+.face--frente { transform: translateZ(38px); }
+.face--tras { transform: rotateY(180deg) translateZ(38px); }
+.face--dir { transform: rotateY(90deg) translateZ(38px); }
+.face--esq { transform: rotateY(-90deg) translateZ(38px); }
+.face--topo { transform: rotateX(90deg) translateZ(38px); }
+.face--base { transform: rotateX(-90deg) translateZ(38px); }
+
+/* ── Detalhe ──────────────────────────────────────────────── */
+
+.detalhe {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 26px 28px;
+  background: var(--surface);
+  border: 1px solid var(--contrast-soft);
+  border-radius: 36px 16px 36px 16px;
+}
+
+.detalhe h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.24px;
+  animation: balao-fade 0.25s ease-out;
+}
+
+.detalhe p {
+  font-size: 17px;
+  color: var(--muted);
+}
+
+.detalhe__usei {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--contrast-soft);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--text);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.pill:hover {
+  border-color: var(--cta);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1180px) {
+  .cubos {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 16px;
+  }
+}
+
+@media (max-width: 720px) {
+  .secao--stack {
+    border-radius: 48px 24px 48px 24px;
+  }
+
+  .cubos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-items: center;
+    gap: 4px 12px;
+  }
+
+  .detalhe {
+    padding: 22px 20px;
+    border-radius: 28px 14px 28px 14px;
+  }
+
+  .detalhe p {
+    font-size: 16px;
+  }
+}

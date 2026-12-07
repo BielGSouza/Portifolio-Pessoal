@@ -1,0 +1,352 @@
+.secao--projetos {
+  background: var(--bg);
+  border-radius: 32px 72px 32px 72px;
+}
+
+.projetos {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  margin-top: 44px;
+}
+
+/* ── Lista ────────────────────────────────────────────────── */
+
+.projetos__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 300px;
+  flex-shrink: 0;
+}
+
+.aba {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--bg);
+  border: 1px solid var(--contrast-soft);
+  text-align: left;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.aba:hover {
+  border-color: color-mix(in srgb, var(--cta) 60%, transparent);
+  transform: translateX(3px);
+}
+
+.aba.is-active {
+  background: var(--raised);
+  transform: none;
+}
+
+.aba__nome {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.17px;
+  color: var(--text);
+}
+
+.aba__tags {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ── Painel ───────────────────────────────────────────────── */
+
+.painel {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 28px;
+  background: var(--bg);
+  border: 1px solid var(--contrast-soft);
+  border-radius: 56px 24px 56px 24px;
+  transform: rotate(1.2deg);
+  transition: transform 0.4s ease;
+}
+
+.painel:hover {
+  transform: rotate(0deg);
+}
+
+.palco {
+  position: relative;
+  width: 360px;
+  height: 300px;
+  flex-shrink: 0;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  perspective: 900px;
+  overflow: hidden;
+}
+
+.janela {
+  position: absolute;
+  left: 49px;
+  top: 63px;
+  width: 260px;
+  height: 170px;
+  display: flex;
+  flex-direction: column;
+  background: var(--code-bg);
+  border-radius: 12px;
+  box-shadow: 0 22px 30px -12px rgba(0, 0, 0, 0.5);
+  transform: rotateX(8deg) rotateY(-12deg);
+  overflow: hidden;
+  will-change: transform;
+}
+
+.janela__barra {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 12px;
+}
+
+.janela__barra span {
+  margin-left: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--term-dim);
+  white-space: nowrap;
+}
+
+.chip {
+  position: absolute;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--on-cta);
+  white-space: nowrap;
+}
+
+.chip--1 {
+  left: 249px;
+  top: 41px;
+  background: var(--cta);
+}
+
+.chip--2 {
+  left: 35px;
+  top: 231px;
+  background: var(--accent-pastel);
+}
+
+/* Prévias — cores do terminal (fixas) */
+.prev {
+  padding: 6px 14px 14px;
+  animation: balao-fade 0.3s ease-out;
+}
+
+.bar--p { background: var(--accent-pastel); }
+.bar--c { background: var(--cta); }
+.bar--l { background: #4a3d30; }
+
+.prev--kanban {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.prev--kanban .coluna {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.prev--kanban .card {
+  border-radius: 5px;
+}
+
+.prev--api {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--term-text);
+}
+
+.prev__rota {
+  display: flex;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+
+.prev__rota b {
+  display: inline-block;
+  min-width: 34px;
+  font-weight: 400;
+  color: var(--accent-pastel);
+}
+
+.prev__rota i {
+  font-style: normal;
+  color: var(--cta);
+}
+
+.prev--grafico {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 130px;
+  padding-top: 8px;
+}
+
+.prev--grafico .bar {
+  width: 24px;
+  border-radius: 4px 4px 0 0;
+  transform-origin: bottom;
+  animation: barra-sobe 0.5s ease-out both;
+}
+
+@keyframes barra-sobe {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.prev--grade {
+  display: grid;
+  grid-template-columns: repeat(3, 70px);
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.prev--grade .item {
+  position: relative;
+  height: 56px;
+  border-radius: 8px;
+  background: #4a3d30;
+}
+
+.prev--grade .item span {
+  position: absolute;
+  left: 8px;
+  top: 42px;
+  width: 38px;
+  height: 6px;
+  border-radius: 3px;
+}
+
+/* ── Info ─────────────────────────────────────────────────── */
+
+.painel__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 300px;
+  animation: balao-fade 0.3s ease-out;
+}
+
+.painel__info h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 28px;
+  letter-spacing: -0.26px;
+}
+
+.painel__info > p {
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--muted);
+}
+
+.painel__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 0 12px;
+  list-style: none;
+}
+
+.painel__tags li {
+  padding: 3px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text);
+}
+
+.painel__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 1180px) {
+  .projetos {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .projetos__lista {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+
+  .painel {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 720px) {
+  .secao--projetos {
+    border-radius: 24px 48px 24px 48px;
+  }
+
+  .projetos {
+    margin-top: 32px;
+  }
+
+  .projetos__lista {
+    display: flex;
+  }
+
+  .painel {
+    flex-direction: column;
+    align-items: stretch;
+    align-self: stretch;
+    padding: 20px;
+    border-radius: 40px 20px 40px 20px;
+  }
+
+  .palco {
+    width: 100%;
+    max-width: 360px;
+    align-self: center;
+  }
+
+  .janela {
+    left: 50%;
+    margin-left: -130px;
+  }
+
+  .chip--1 {
+    left: auto;
+    right: 16px;
+  }
+
+  .painel__info {
+    width: auto;
+  }
+}

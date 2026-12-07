@@ -1,0 +1,140 @@
+.secao--sobre {
+  border-radius: 72px 32px 72px 32px;
+}
+
+.sobre {
+  display: flex;
+  align-items: flex-start;
+  gap: 56px;
+}
+
+.sobre__texto {
+  gap: 20px;
+  width: 500px;
+  flex-shrink: 0;
+}
+
+.sobre__texto h2 {
+  max-width: 500px;
+}
+
+.sobre__texto p {
+  max-width: 460px;
+  line-height: 28px;
+}
+
+/* ── Linha do tempo ───────────────────────────────────────── */
+
+.historico {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 524px;
+  margin: 0;
+  padding: 0 0 0 28px;
+  list-style: none;
+}
+
+.historico__linha {
+  position: absolute;
+  left: 6px;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  background: var(--contrast-soft);
+}
+
+.etapa {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 28px 12px 28px 12px;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.etapa:hover {
+  border-color: color-mix(in srgb, var(--cta) 60%, var(--line));
+}
+
+.etapa.is-open {
+  border-color: var(--cta);
+  box-shadow: inset 0 0 0 1px var(--cta);
+}
+
+.etapa__marcador {
+  position: absolute;
+  left: -29px;
+  top: 19px;
+}
+
+.etapa__resumo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: inherit;
+  text-align: left;
+}
+
+.etapa__titulo {
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text);
+}
+
+.etapa__quando {
+  font-size: 15px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.etapa__corpo {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+
+.etapa__corpo > div {
+  overflow: hidden;
+}
+
+.etapa.is-open .etapa__corpo {
+  grid-template-rows: 1fr;
+}
+
+.etapa__corpo p {
+  max-width: 440px;
+  padding: 0 20px 18px;
+  font-size: 16px;
+  line-height: 25px;
+  color: var(--muted);
+}
+
+@media (max-width: 1180px) {
+  .sobre {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .sobre__texto,
+  .historico {
+    width: 100%;
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 720px) {
+  .secao--sobre {
+    border-radius: 48px 24px 48px 24px;
+  }
+
+  .sobre__texto p {
+    font-size: 16px;
+    line-height: 26px;
+  }
+}

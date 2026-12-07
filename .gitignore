@@ -1,0 +1,25 @@
+# Dependências e build
+node_modules
+dist
+dist-ssr
+.vite
+
+# Variáveis de ambiente (chaves nunca vão para o Git; só o modelo)
+.env
+.env.*
+!.env.example
+*.local
+
+# Configurações do Claude Code (ficam só na máquina)
+.claude/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.idea
+.vscode/*
+!.vscode/extensions.json

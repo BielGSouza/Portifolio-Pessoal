@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="61" height="9" viewBox="0 0 61 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Medidor" clip-path="url(#clip0_0_6)">
+<circle id="Ellipse" cx="4.5" cy="4.5" r="4.5" fill="#CE8A45"/>
+<circle id="Ellipse_2" cx="17.5" cy="4.5" r="4.5" fill="#CE8A45"/>
+<circle id="Ellipse_3" cx="30.5" cy="4.5" r="4.5" fill="#D3C3A3"/>
+<circle id="Ellipse_4" cx="43.5" cy="4.5" r="4.5" fill="#D3C3A3"/>
+<circle id="Ellipse_5" cx="56.5" cy="4.5" r="4.5" fill="#D3C3A3"/>
+</g>
+<defs>
+<clipPath id="clip0_0_6">
+<rect width="61" height="9" fill="white"/>
+</clipPath>
+</defs>
+</svg>
