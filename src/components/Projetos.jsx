@@ -1,10 +1,18 @@
 import { useRef } from 'react'
 import { useApp } from '../AppContext.js'
-import { projetos } from '../data/content.js'
+import { perfil, projetos } from '../data/content.js'
 import { useInViewOnce } from '../hooks/useInViewOnce.js'
 import { useCoarsePointer } from '../hooks/useMedia.js'
 import { TituloMarcado } from './Rabisco.jsx'
 import './Projetos.css'
+
+// Prévia usada enquanto ainda não há projetos publicados
+const EM_CONSTRUCAO = {
+  id: 'construcao',
+  arquivo: 'primeiro-projeto.app',
+  chips: ['em breve', 'WIP'],
+  preview: 'construcao',
+}
 
 export default function Projetos() {
   const { projectId, openProject } = useApp()
@@ -18,9 +26,43 @@ export default function Projetos() {
           <h2>
             <TituloMarcado texto="Projetos para explorar." marca="Projetos" />
           </h2>
-          <p>Escolha um projeto na lista e incline a prévia com o mouse.</p>
+          <p>
+            {projeto
+              ? 'Escolha um projeto na lista e incline a prévia com o mouse.'
+              : 'O primeiro está saindo do forno. Enquanto isso, incline a prévia com o mouse.'}
+          </p>
         </header>
 
+        {projeto ? <ListaProjetos projeto={projeto} openProject={openProject} /> : <SemProjetos />}
+      </div>
+    </section>
+  )
+}
+
+function SemProjetos() {
+  return (
+    <div className="projetos">
+      <div className="painel">
+        <Palco projeto={EM_CONSTRUCAO} />
+        <div className="painel__info">
+          <h3>Primeiro projeto a caminho</h3>
+          <p>
+            Estou finalizando meu primeiro projeto completo. Assim que ele estiver no ar, aparece aqui com
+            prévia, código e link.
+          </p>
+          <div className="painel__acoes">
+            <a className="btn btn--outline" href={perfil.github} target="_blank" rel="noreferrer">
+              Acompanhar no GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function ListaProjetos({ projeto, openProject }) {
+  return (
         <div className="projetos">
           <div className="projetos__lista" role="tablist" aria-label="Projetos">
             {projetos.map((p) => (
@@ -61,8 +103,6 @@ export default function Projetos() {
             </div>
           </div>
         </div>
-      </div>
-    </section>
   )
 }
 
@@ -106,6 +146,25 @@ function Palco({ projeto }) {
 }
 
 function Preview({ tipo }) {
+  if (tipo === 'construcao') {
+    return (
+      <div className="prev prev--construcao">
+        <span>
+          <b>$</b> git commit -m "quase lá"
+        </span>
+        <span>
+          <b>$</b> npm run build
+        </span>
+        <span className="construcao__barra">
+          <i />
+        </span>
+        <span className="construcao__status">
+          compilando<em>_</em>
+        </span>
+      </div>
+    )
+  }
+
   if (tipo === 'api') {
     const rotas = [
       ['GET', '/clientes', '200'],

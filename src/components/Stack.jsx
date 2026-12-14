@@ -9,6 +9,7 @@ export default function Stack() {
   const { techId, selectTech, openProject } = useApp()
   const [ref, inView] = useInViewOnce()
   const tech = stack.find((t) => t.id === techId) ?? stack[0]
+  const usadoEm = tech.projetos.map((id) => projetos.find((x) => x.id === id)).filter(Boolean)
 
   return (
     <section id="stack" ref={ref} className={`secao inverse pedra secao--stack ${inView ? 'is-in' : ''}`}>
@@ -17,7 +18,11 @@ export default function Stack() {
           <h2>
             <TituloMarcado texto="Gire, arraste e descubra minha stack." marca="stack." inverso centro />
           </h2>
-          <p>Cada cubo é uma tecnologia que uso. Clique em um para ver em quais projetos ela apareceu.</p>
+          <p>
+            {projetos.length
+              ? 'Cada cubo é uma tecnologia que uso. Clique em um para ver em quais projetos ela apareceu.'
+              : 'Cada cubo é uma tecnologia que uso. Clique em um para saber mais.'}
+          </p>
         </header>
 
         <div className="cubos" role="group" aria-label="Tecnologias">
@@ -35,17 +40,16 @@ export default function Stack() {
         <div className="detalhe" aria-live="polite">
           <h3 key={tech.id}>{tech.nome}</h3>
           <p>{tech.descricao}</p>
-          <div className="detalhe__usei">
-            <span>Usei em:</span>
-            {tech.projetos.map((id) => {
-              const p = projetos.find((x) => x.id === id)
-              return p ? (
-                <button key={id} type="button" className="pill" onClick={() => openProject(id, { scroll: true })}>
+          {usadoEm.length > 0 && (
+            <div className="detalhe__usei">
+              <span>Usei em:</span>
+              {usadoEm.map((p) => (
+                <button key={p.id} type="button" className="pill" onClick={() => openProject(p.id, { scroll: true })}>
                   {p.nome}
                 </button>
-              ) : null
-            })}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>

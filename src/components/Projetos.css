@@ -243,6 +243,63 @@
   border-radius: 3px;
 }
 
+/* Em construção (enquanto não há projetos) */
+.prev--construcao {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--term-text);
+  white-space: nowrap;
+}
+
+.prev--construcao b {
+  font-weight: 400;
+  color: var(--accent-pastel);
+}
+
+.construcao__barra {
+  height: 8px;
+  margin-top: 4px;
+  border-radius: 4px;
+  background: #4a3d30;
+  overflow: hidden;
+}
+
+.construcao__barra i {
+  display: block;
+  width: 78%;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--cta);
+  transform-origin: left;
+  animation: construcao-carrega 2.4s ease-in-out infinite alternate;
+}
+
+.construcao__status {
+  color: var(--term-dim);
+}
+
+.construcao__status em {
+  font-style: normal;
+  color: var(--cta);
+  animation: construcao-cursor 1s steps(1) infinite;
+}
+
+@keyframes construcao-carrega {
+  from {
+    transform: scaleX(0.55);
+  }
+}
+
+@keyframes construcao-cursor {
+  50% {
+    opacity: 0;
+  }
+}
+
 /* ── Info ─────────────────────────────────────────────────── */
 
 .painel__info {

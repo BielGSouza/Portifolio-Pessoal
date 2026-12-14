@@ -18,7 +18,7 @@ export default function App() {
     () => document.documentElement.dataset.theme || 'dark',
   )
   const [found, setFound] = useState(() => new Set())
-  const [projectId, setProjectId] = useState(projetos[0].id)
+  const [projectId, setProjectId] = useState(projetos[0]?.id ?? null)
   const [techId, setTechId] = useState(stack[0].id)
 
   useEffect(() => {
@@ -51,7 +51,7 @@ export default function App() {
   const openProject = useCallback(
     (id, { scroll = false } = {}) => {
       setProjectId(id)
-      if (id !== projetos[0].id) discover('projeto')
+      if (id !== projetos[0]?.id) discover('projeto')
       if (scroll) scrollToId('projetos')
     },
     [discover, scrollToId],

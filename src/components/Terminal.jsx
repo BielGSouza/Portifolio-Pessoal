@@ -31,6 +31,15 @@ const projetoLine = (p) => [
   { t: `   ${p.tags.join(', ')}`, c: 'dim' },
 ]
 
+// Sem projetos ainda: avisa que o primeiro está a caminho
+const projetosLines = (limite = Infinity) =>
+  projetos.length
+    ? [[{ t: 'Meus projetos (clique para abrir):' }], ...projetos.slice(0, limite).map(projetoLine)]
+    : [
+        [{ t: 'Meu primeiro projeto está em construção.' }],
+        [{ t: '● ', c: 'cta' }, { t: 'em breve por aqui', c: 'dim' }],
+      ]
+
 function buildIntro() {
   return [
     promptLine('whoami'),
@@ -42,8 +51,7 @@ function buildIntro() {
     ],
     'spacer',
     promptLine('projetos'),
-    [{ t: 'Meus projetos (clique para abrir):' }],
-    ...projetos.slice(0, 2).map(projetoLine),
+    ...projetosLines(2),
   ]
 }
 
@@ -130,7 +138,8 @@ export default function Terminal() {
           scrollToId('sobre')
           break
         case 'projetos':
-          out.push([{ t: 'Meus projetos (clique para abrir):' }], ...projetos.map(projetoLine))
+          out.push(...projetosLines())
+          if (!projetos.length) scrollToId('projetos')
           break
         case 'stack':
           out.push([{ t: 'Minha stack (clique para ver detalhes):' }])

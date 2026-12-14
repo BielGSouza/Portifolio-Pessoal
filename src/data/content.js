@@ -30,56 +30,23 @@ export const terminalBoasVindas = [
   'Sou desenvolvedor e gosto de transformar ideias em software simples de usar.',
 ]
 
-export const projetos = [
-  {
-    id: 'tarefas',
-    nome: 'Painel de tarefas',
-    arquivo: 'tarefas.app',
-    descricao:
-      'Aplicação web para organizar tarefas e prazos, com filtros e interface responsiva.',
-    tags: ['React', 'JavaScript', 'Git'],
-    chips: ['React', 'JavaScript'],
-    preview: 'kanban',
-    link: '#',
-    github: 'https://github.com/BielGSouza',
-  },
-  {
-    id: 'api',
-    nome: 'API de gestão',
-    arquivo: 'api-gestao',
-    descricao:
-      'API REST para cadastro e controle de dados, com autenticação e documentação clara.',
-    tags: ['Java', 'SQL', 'Git'],
-    chips: ['Java', 'SQL'],
-    preview: 'api',
-    link: '#',
-    github: 'https://github.com/BielGSouza',
-  },
-  {
-    id: 'automacao',
-    nome: 'Automação de dados',
-    arquivo: 'relatorios.py',
-    descricao:
-      'Scripts que coletam, tratam e transformam dados em relatórios prontos para uso.',
-    tags: ['Python', 'SQL'],
-    chips: ['Python', 'SQL'],
-    preview: 'grafico',
-    link: '#',
-    github: 'https://github.com/BielGSouza',
-  },
-  {
-    id: 'catalogo',
-    nome: 'Catálogo de produtos',
-    arquivo: 'catalogo.web',
-    descricao:
-      'Vitrine com busca e categorias, pensada para carregar rápido no celular.',
-    tags: ['React', 'JavaScript', 'SQL'],
-    chips: ['React', 'JavaScript'],
-    preview: 'grade',
-    link: '#',
-    github: 'https://github.com/BielGSouza',
-  },
-]
+// Enquanto a lista estiver vazia, a seção mostra "primeiro projeto a caminho".
+// Para adicionar um projeto, copie o modelo abaixo para dentro da lista:
+//
+//   {
+//     id: 'meu-projeto',              // sem espaços nem acentos
+//     nome: 'Meu Projeto',
+//     arquivo: 'meu-projeto.app',     // aparece na barra da janela da prévia
+//     descricao: 'O que ele faz, em uma ou duas frases.',
+//     tags: ['React', 'JavaScript'],  // tecnologias usadas
+//     chips: ['React', 'JavaScript'], // 2 etiquetas que flutuam na prévia
+//     preview: 'kanban',              // desenho da prévia: kanban | api | grafico | grade
+//     link: 'https://…',              // site do projeto no ar
+//     github: 'https://github.com/BielGSouza/…',
+//   },
+//
+// Depois, coloque o `id` dele em `projetos` das tecnologias da stack abaixo.
+export const projetos = []
 
 // `projetos` lista os ids de projetos onde a tecnologia foi usada
 export const stack = [
@@ -89,7 +56,7 @@ export const stack = [
     sigla: 'Re',
     simbolo: '</>',
     descricao: 'Interfaces com componentes, estado e rotas.',
-    projetos: ['tarefas', 'catalogo'],
+    projetos: [],
   },
   {
     id: 'java',
@@ -97,7 +64,7 @@ export const stack = [
     sigla: 'Jv',
     simbolo: '{ }',
     descricao: 'APIs e serviços orientados a objetos, com testes.',
-    projetos: ['api'],
+    projetos: [],
   },
   {
     id: 'python',
@@ -105,7 +72,7 @@ export const stack = [
     sigla: 'Py',
     simbolo: '>_',
     descricao: 'Automações, scripts e tratamento de dados.',
-    projetos: ['automacao'],
+    projetos: [],
   },
   {
     id: 'javascript',
@@ -113,7 +80,7 @@ export const stack = [
     sigla: 'JS',
     simbolo: '()',
     descricao: 'Interatividade no navegador e lógica de front-end.',
-    projetos: ['tarefas', 'catalogo'],
+    projetos: [],
   },
   {
     id: 'sql',
@@ -121,7 +88,7 @@ export const stack = [
     sigla: 'SQL',
     simbolo: '[ ]',
     descricao: 'Modelagem e consultas em bancos relacionais.',
-    projetos: ['api', 'automacao', 'catalogo'],
+    projetos: [],
   },
   {
     id: 'git',
@@ -129,7 +96,7 @@ export const stack = [
     sigla: 'Git',
     simbolo: '~/',
     descricao: 'Versionamento, branches, pull requests e trabalho em equipe.',
-    projetos: ['tarefas', 'api'],
+    projetos: [],
   },
 ]
 
