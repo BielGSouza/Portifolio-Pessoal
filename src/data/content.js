@@ -49,52 +49,47 @@ export const terminalBoasVindas = [
 export const projetos = []
 
 // `projetos` lista os ids de projetos onde a tecnologia foi usada
+// `cores` pinta o cubo com as cores da marca: face/logo = frente e trás, lado/logoLado = laterais, topo = cima e baixo
 export const stack = [
   {
     id: 'react',
     nome: 'React',
-    sigla: 'Re',
-    simbolo: '</>',
+    cores: { face: '#20232A', logo: '#61DAFB', lado: '#61DAFB', logoLado: '#20232A', topo: '#149ECA' },
     descricao: 'Interfaces com componentes, estado e rotas.',
     projetos: [],
   },
   {
     id: 'java',
     nome: 'Java',
-    sigla: 'Jv',
-    simbolo: '{ }',
+    cores: { face: '#E76F00', logo: '#FFFFFF', lado: '#5382A1', logoLado: '#FFFFFF', topo: '#B85A00' },
     descricao: 'APIs e serviços orientados a objetos, com testes.',
     projetos: [],
   },
   {
     id: 'python',
     nome: 'Python',
-    sigla: 'Py',
-    simbolo: '>_',
+    cores: { face: '#3776AB', logo: '#FFD43B', lado: '#FFD43B', logoLado: '#3776AB', topo: '#2B5B84' },
     descricao: 'Automações, scripts e tratamento de dados.',
     projetos: [],
   },
   {
     id: 'javascript',
     nome: 'JavaScript',
-    sigla: 'JS',
-    simbolo: '()',
+    cores: { face: '#F7DF1E', logo: '#1E1E1E', lado: '#F7DF1E', logoLado: '#1E1E1E', topo: '#D4BE0A' },
     descricao: 'Interatividade no navegador e lógica de front-end.',
     projetos: [],
   },
   {
     id: 'sql',
     nome: 'SQL',
-    sigla: 'SQL',
-    simbolo: '[ ]',
+    cores: { face: '#336791', logo: '#FFFFFF', lado: '#F29111', logoLado: '#FFFFFF', topo: '#24496B' },
     descricao: 'Modelagem e consultas em bancos relacionais.',
     projetos: [],
   },
   {
     id: 'git',
     nome: 'Git & GitHub',
-    sigla: 'Git',
-    simbolo: '~/',
+    cores: { face: '#F05032', logo: '#FFFFFF', lado: '#181717', logoLado: '#FFFFFF', topo: '#C93C22' },
     descricao: 'Versionamento, branches, pull requests e trabalho em equipe.',
     projetos: [],
   },

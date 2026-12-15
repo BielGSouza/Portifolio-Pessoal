@@ -3,6 +3,7 @@ import { useApp } from '../AppContext.js'
 import { projetos, stack } from '../data/content.js'
 import { useInViewOnce } from '../hooks/useInViewOnce.js'
 import { TituloMarcado } from './Rabisco.jsx'
+import TechLogo from './TechLogo.jsx'
 import './Stack.css'
 
 export default function Stack() {
@@ -149,7 +150,14 @@ function TechCard({ tech, inclinacao, selected, onSelect }) {
     <div className="tech-slot">
       <div
         className={`tech ${selected ? 'is-selected' : ''}`}
-        style={{ '--inclinacao': `${inclinacao}deg` }}
+        style={{
+          '--inclinacao': `${inclinacao}deg`,
+          '--cubo-face': tech.cores.face,
+          '--cubo-logo': tech.cores.logo,
+          '--cubo-lado': tech.cores.lado,
+          '--cubo-logo-lado': tech.cores.logoLado,
+          '--cubo-topo': tech.cores.topo,
+        }}
         role="button"
         tabIndex={0}
         aria-pressed={selected}
@@ -162,10 +170,10 @@ function TechCard({ tech, inclinacao, selected, onSelect }) {
       >
         <div className="cubo-cena" aria-hidden="true">
           <div className="cubo" ref={cubeRef}>
-            <span className="face face--frente">{tech.sigla}</span>
-            <span className="face face--tras">{tech.sigla}</span>
-            <span className="face face--esq">{tech.simbolo}</span>
-            <span className="face face--dir">{tech.simbolo}</span>
+            <span className="face face--frente"><TechLogo id={tech.id} className="face__logo" /></span>
+            <span className="face face--tras"><TechLogo id={tech.id} className="face__logo" /></span>
+            <span className="face face--esq"><TechLogo id={tech.id === 'git' ? 'github' : tech.id} className="face__logo" /></span>
+            <span className="face face--dir"><TechLogo id={tech.id === 'git' ? 'github' : tech.id} className="face__logo" /></span>
             <span className="face face--topo" />
             <span className="face face--base" />
           </div>
